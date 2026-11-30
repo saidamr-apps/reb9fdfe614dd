@@ -1,39 +1,95 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>إحصائيات القنوات</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070d1f">
+<title>إحصائيات إيه الحكاية؟</title>
 <style>
-:root{--bg:#0b1530;--card:#121f45;--y:#ffc928;--t:#e8ecf8;--m:#8d9bc4;--g:#3ddc84}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:16px;max-width:760px;margin:auto}
-h1{font-size:20px;color:var(--y);margin:8px 0 2px}.up{color:var(--m);font-size:12px;margin-bottom:14px}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden;border-inline-start:4px solid var(--c)}
-.card h2{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.big{font-size:34px;font-weight:800;color:var(--y)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.s{background:#0d1938;border-radius:12px;padding:10px;text-align:center}.s b{display:block;font-size:18px}.s span{font-size:11px;color:var(--m)}
-.d{color:var(--g);font-size:12px;font-weight:700}
-.v{font-size:13px;padding:8px 0;border-top:1px solid #1d2c5a;display:flex;justify-content:space-between;gap:8px}.v em{color:var(--m);font-style:normal;white-space:nowrap}
-.note{color:var(--m);font-size:12px;text-align:center}
-</style></head><body>
-<h1>إيه الحكاية؟ | الإحصائيات</h1><div class="up" id="up">...</div><div id="app"></div>
+:root{--bg:#070d1f;--bg2:#0c1632;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--t:#eef2ff;--m:#8e9bc6;--y:#ffc928;--g:#34d399}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;
+background:radial-gradient(900px 500px at 85% -10%,rgba(255,201,40,.13),transparent 60%),radial-gradient(700px 500px at 0% 10%,rgba(59,130,246,.14),transparent 60%),var(--bg);
+padding:max(18px,env(safe-area-inset-top)) 16px 40px}
+.wrap{max-width:860px;margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffc928,#ff8a00);display:grid;place-items:center;font-weight:900;color:#1b1300;font-size:22px;box-shadow:0 8px 24px rgba(255,170,0,.35)}
+h1{font-size:19px;margin:0}.sub{font-size:12px;color:var(--m);margin-top:3px;display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:p 2s infinite}
+@keyframes p{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+button.r{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffc928,#ffa000);color:#1b1300;border:0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;font-family:inherit;cursor:pointer;box-shadow:0 8px 20px rgba(255,170,0,.28);transition:transform .15s}
+button.r:active{transform:scale(.96)}button.r svg{width:18px;height:18px}
+button.r.spin svg{animation:s .8s linear infinite}@keyframes s{to{transform:rotate(-360deg)}}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.t{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(10px)}
+.t b{display:block;font-size:24px;font-weight:800;margin-top:4px}.t span{font-size:12px;color:var(--m)}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px;overflow:hidden;backdrop-filter:blur(12px)}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad)}
+.card:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--grad);opacity:.10;filter:blur(40px);top:-120px;left:-80px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;position:relative;z-index:1}
+.pf{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.ic{width:38px;height:38px;border-radius:12px;background:var(--grad);display:grid;place-items:center}.ic svg{width:20px;height:20px;fill:#fff}
+.main{text-align:left;direction:ltr}.main b{font-size:34px;font-weight:900;letter-spacing:-.5px;line-height:1}.main small{display:block;font-size:11px;color:var(--m);margin-top:3px;direction:rtl;text-align:left}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;z-index:1}
+.s{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.s b{display:block;font-size:17px;font-weight:800;direction:ltr}.s span{font-size:11px;color:var(--m)}
+.d{display:inline-block;color:var(--g);font-size:11px;font-weight:800;margin-inline-start:4px}
+.vh{font-size:12px;color:var(--m);margin:16px 0 8px;position:relative;z-index:1}
+.vl{position:relative;z-index:1}
+.v{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.v .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v em{font-style:normal;color:var(--m);direction:ltr;font-weight:700}
+.bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .8s}
+.soon{display:flex;align-items:center;gap:12px;color:var(--m);font-size:13px;position:relative;z-index:1}
+.soon .ic{opacity:.6}
+.note{color:var(--m);font-size:11.5px;text-align:center;margin-top:18px;line-height:1.8}
+.sk{height:120px;border-radius:24px;background:linear-gradient(90deg,var(--card),rgba(255,255,255,.08),var(--card));background-size:200%;animation:sh 1.2s infinite;margin-bottom:16px}@keyframes sh{to{background-position:-200%}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.t b{font-size:19px}h1{font-size:16px}}
+</style></head><body><div class="wrap">
+<header><div class="brand"><div class="logo">؟</div><div><h1>إيه الحكاية؟</h1><div class="sub"><i class="dot"></i><span id="up">جاري التحميل...</span></div></div></div>
+<button class="r" id="rb" onclick="load(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><span>تحديث</span></button></header>
+<div id="app"><div class="sk"></div><div class="sk"></div></div>
+<div class="note" id="nt"></div></div>
 <script>
+const REPO='saidamr-apps/reb9fdfe614dd',KEY='statly_prev2';
 const N=n=>n==null?'-':Number(n).toLocaleString('en');
-const KEY='statly_prev';
-fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
- let prev={};try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
- const cur={};
- const delta=(k,v)=>{cur[k]=v;const p=prev[k];return(p!=null&&v>p)?` <span class="d">▲ +${N(v-p)}</span>`:''};
- const st=(k,l,v)=>`<div class="s"><b>${N(v)}${delta(k,v)}</b><span>${l}</span></div>`;
- const vids=a=>(a||[]).slice(0,6).map(v=>`<div class="v"><span>${(v.title||'').slice(0,60)}</span><em>${N(v.views)} 👁</em></div>`).join('');
- let h='';
- const y=d.youtube;if(y)h+=`<div class="card" style="--c:#ff3b3b"><h2>يوتيوب <span class="big">${N(y.subs)}${delta('ys',y.subs)}</span></h2><div class="grid">${st('yv','مشاهدات',y.views)}${st('yl','لايكات',y.likes)}${st('yc','تعليقات',y.comments)}${st('yw','ساعات مشاهدة',y.watchHours)}</div>${vids(y.videos)}</div>`;
- const t=d.tiktok;if(t)h+=`<div class="card" style="--c:#2d8cff"><h2>تيك توك <span class="big">${N(t.followers)}${delta('tf',t.followers)}</span></h2><div class="grid">${st('tv','مشاهدات',t.views)}${st('tl','لايكات',t.likes)}${st('tc','تعليقات',t.comments)}</div>${vids(t.videos)}</div>`;
- const ig=d.instagram;if(ig)h+=`<div class="card" style="--c:#e1306c"><h2>انستجرام <span class="big">${N(ig.followers)}${delta('if',ig.followers)}</span></h2><div class="grid">${st('iv','مشاهدات',ig.views)}${st('il','لايكات',ig.likes)}${st('ic','تعليقات',ig.comments)}</div></div>`;
- const fb=d.facebook;if(fb)h+=`<div class="card" style="--c:#4267b2"><h2>فيسبوك <span class="big">${N(fb.followers)}${delta('ff',fb.followers)}</span></h2><div class="grid">${st('fv','مشاهدات',fb.views)}${st('fl','تفاعلات',fb.likes)}${st('fc','تعليقات',fb.comments)}</div></div>`;
- if(!ig&&!fb)h+='<p class="note">انستجرام وفيسبوك هيظهروا بعد الربط الرسمي مع ميتا</p>';
+const ICON={yt:'<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.200 3z"/></svg>',
+tt:'<svg viewBox="0 0 24 24"><path d="M16.600 2h-3.200v13.200a2.800 2.800 0 1 1-2-2.700V9.200a6 6 0 1 0 5.200 5.900V8.500a7.500 7.500 0 0 0 4.400 1.400V6.700a4.400 4.400 0 0 1-4.400-4.700z"/></svg>',
+ig:'<svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17.500 5.500a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>',
+fb:'<svg viewBox="0 0 24 24"><path d="M13.500 22v-8.500h2.800l.5-3.300h-3.300V8.100c0-1 .4-1.700 1.800-1.700h1.600V3.400A20 20 0 0 0 14.700 3c-2.600 0-4.400 1.600-4.400 4.500v2.700H7.500v3.300h2.800V22z"/></svg>'};
+let prev={};try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const cur={};
+const dl=(k,v)=>{cur[k]=v;const p=prev[k];return(p!=null&&v>p)?`<span class="d">▲ ${N(v-p)}+</span>`:''};
+const st=(k,l,v)=>`<div class="s"><b>${N(v)}${dl(k,v)}</b><span>${l}</span></div>`;
+const vids=(a,t)=>{a=(a||[]).slice(0,5);if(!a.length)return'';const mx=Math.max(1,...a.map(v=>v.views||0));
+ return`<div class="vh">${t}</div><div class="vl">`+a.map(v=>`<div class="v"><span class="n">${(v.title||'').replace(/#shorts/g,'').slice(0,70)}</span><em>${N(v.views)} مشاهدة</em><div class="bar"><i style="width:${Math.max(2,(v.views||0)/mx*100)}%"></i></div></div>`).join('')+'</div>'};
+const card=(g,ic,name,big,lab,stats,extra)=>`<section class="card" style="--grad:${g}"><div class="ch"><div class="pf"><div class="ic">${ic}</div>${name}</div><div class="main"><b>${N(big)}</b><small>${lab}</small></div></div><div class="grid">${stats}</div>${extra||''}</section>`;
+function render(d){
+ const y=d.youtube,t=d.tiktok,ig=d.instagram,fb=d.facebook;let h='';
+ const views=(y?y.views:0)+(t?t.views:0)+(ig?ig.views||0:0)+(fb?fb.views||0:0);
+ const fol=(y?y.subs:0)+(t?t.followers:0)+(ig?ig.followers||0:0)+(fb?fb.followers||0:0);
+ const lk=(y?y.likes:0)+(t?t.likes:0)+(ig?ig.likes||0:0)+(fb?fb.likes||0:0);
+ h+=`<div class="tot"><div class="t"><span>إجمالي المتابعين</span><b>${N(fol)}${dl('Tf',fol)}</b></div><div class="t"><span>إجمالي المشاهدات</span><b>${N(views)}${dl('Tv',views)}</b></div><div class="t"><span>إجمالي اللايكات</span><b>${N(lk)}${dl('Tl',lk)}</b></div></div>`;
+ if(y)h+=card('linear-gradient(135deg,#ff3b3b,#ff7a45)',ICON.yt,'يوتيوب',y.subs,'مشترك',st('yv','مشاهدات',y.views)+st('yl','لايكات',y.likes)+st('yc','تعليقات',y.comments)+st('yw','ساعات المشاهدة',y.watchHours),vids(y.videos,'آخر الفيديوهات'));
+ if(t)h+=card('linear-gradient(135deg,#25f4ee,#2d6cff 60%,#fe2c55)',ICON.tt,'تيك توك',t.followers,'متابع',st('tv','مشاهدات',t.views)+st('tl','لايكات',t.likes)+st('tc','تعليقات',t.comments)+st('tn','فيديوهات',(t.videos||[]).length),vids(t.videos,'آخر الفيديوهات'));
+ if(ig)h+=card('linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5)',ICON.ig,'انستجرام',ig.followers,'متابع',st('iv','مشاهدات',ig.views)+st('il','لايكات',ig.likes)+st('ic','تعليقات',ig.comments)+st('ir','وصول',ig.reach));
+ else h+=`<section class="card" style="--grad:linear-gradient(135deg,#feda75,#d62976 55%,#4f5bd5)"><div class="soon"><div class="ic">${ICON.ig}</div>انستجرام: هيظهر بعد الربط الرسمي مع ميتا</div></section>`;
+ if(fb)h+=card('linear-gradient(135deg,#4f8cff,#1b4fd8)',ICON.fb,'فيسبوك',fb.followers,'متابع',st('fv','مشاهدات',fb.views)+st('fl','تفاعلات',fb.likes)+st('fc','تعليقات',fb.comments)+st('fr','وصول',fb.reach));
+ else h+=`<section class="card" style="--grad:linear-gradient(135deg,#4f8cff,#1b4fd8)"><div class="soon"><div class="ic">${ICON.fb}</div>فيسبوك: هيظهر بعد الربط الرسمي مع ميتا</div></section>`;
  document.getElementById('app').innerHTML=h;
- document.getElementById('up').textContent='آخر تحديث: '+new Date(d.updated).toLocaleString('ar-EG');
  localStorage.setItem(KEY,JSON.stringify(cur));
-}).catch(()=>document.getElementById('up').textContent='تعذر تحميل البيانات');
+ const ago=()=>{const m=Math.max(0,Math.round((Date.now()-new Date(d.updated))/60000));document.getElementById('up').textContent='آخر تغيير في الأرقام: '+(m<1?'الآن':m<60?`من ${m} دقيقة`:`من ${Math.floor(m/60)} ساعة و${m%60} دقيقة`)};
+ ago();clearInterval(window._t);window._t=setInterval(ago,30000);
+ document.getElementById('nt').innerHTML='الأرقام بتتسحب من المصادر العامة كل ساعة، والوقت فوق هو آخر مرة الرقم اتغير فيها. زرار التحديث بيجيب آخر أرقام اتسحبت.';
+}
+async function load(manual){
+ const b=document.getElementById('rb');b.classList.add('spin');
+ try{
+  let d;
+  try{const r=await fetch(`https://api.github.com/repos/${REPO}/contents/data.json?ref=main&t=${Date.now()}`,{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'});if(!r.ok)throw 0;d=await r.json()}
+  catch(e){const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});d=await r.json()}
+  render(d);
+ }catch(e){document.getElementById('up').textContent='تعذر تحميل البيانات'}
+ setTimeout(()=>b.classList.remove('spin'),600);
+}
+load();
 </script></body></html>
