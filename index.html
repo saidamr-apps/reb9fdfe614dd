@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إحصائيات القنوات</title>
+<style>
+:root{--bg:#0b1530;--card:#121f45;--y:#ffc928;--t:#e8ecf8;--m:#8d9bc4;--g:#3ddc84}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:16px;max-width:760px;margin:auto}
+h1{font-size:20px;color:var(--y);margin:8px 0 2px}.up{color:var(--m);font-size:12px;margin-bottom:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden;border-inline-start:4px solid var(--c)}
+.card h2{margin:0 0 10px;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.big{font-size:34px;font-weight:800;color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.s{background:#0d1938;border-radius:12px;padding:10px;text-align:center}.s b{display:block;font-size:18px}.s span{font-size:11px;color:var(--m)}
+.d{color:var(--g);font-size:12px;font-weight:700}
+.v{font-size:13px;padding:8px 0;border-top:1px solid #1d2c5a;display:flex;justify-content:space-between;gap:8px}.v em{color:var(--m);font-style:normal;white-space:nowrap}
+.note{color:var(--m);font-size:12px;text-align:center}
+</style></head><body>
+<h1>إيه الحكاية؟ | الإحصائيات</h1><div class="up" id="up">...</div><div id="app"></div>
+<script>
+const N=n=>n==null?'-':Number(n).toLocaleString('en');
+const KEY='statly_prev';
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+ let prev={};try{prev=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ const cur={};
+ const delta=(k,v)=>{cur[k]=v;const p=prev[k];return(p!=null&&v>p)?` <span class="d">▲ +${N(v-p)}</span>`:''};
+ const st=(k,l,v)=>`<div class="s"><b>${N(v)}${delta(k,v)}</b><span>${l}</span></div>`;
+ const vids=a=>(a||[]).slice(0,6).map(v=>`<div class="v"><span>${(v.title||'').slice(0,60)}</span><em>${N(v.views)} 👁</em></div>`).join('');
+ let h='';
+ const y=d.youtube;if(y)h+=`<div class="card" style="--c:#ff3b3b"><h2>يوتيوب <span class="big">${N(y.subs)}${delta('ys',y.subs)}</span></h2><div class="grid">${st('yv','مشاهدات',y.views)}${st('yl','لايكات',y.likes)}${st('yc','تعليقات',y.comments)}${st('yw','ساعات مشاهدة',y.watchHours)}</div>${vids(y.videos)}</div>`;
+ const t=d.tiktok;if(t)h+=`<div class="card" style="--c:#2d8cff"><h2>تيك توك <span class="big">${N(t.followers)}${delta('tf',t.followers)}</span></h2><div class="grid">${st('tv','مشاهدات',t.views)}${st('tl','لايكات',t.likes)}${st('tc','تعليقات',t.comments)}</div>${vids(t.videos)}</div>`;
+ const ig=d.instagram;if(ig)h+=`<div class="card" style="--c:#e1306c"><h2>انستجرام <span class="big">${N(ig.followers)}${delta('if',ig.followers)}</span></h2><div class="grid">${st('iv','مشاهدات',ig.views)}${st('il','لايكات',ig.likes)}${st('ic','تعليقات',ig.comments)}</div></div>`;
+ const fb=d.facebook;if(fb)h+=`<div class="card" style="--c:#4267b2"><h2>فيسبوك <span class="big">${N(fb.followers)}${delta('ff',fb.followers)}</span></h2><div class="grid">${st('fv','مشاهدات',fb.views)}${st('fl','تفاعلات',fb.likes)}${st('fc','تعليقات',fb.comments)}</div></div>`;
+ if(!ig&&!fb)h+='<p class="note">انستجرام وفيسبوك هيظهروا بعد الربط الرسمي مع ميتا</p>';
+ document.getElementById('app').innerHTML=h;
+ document.getElementById('up').textContent='آخر تحديث: '+new Date(d.updated).toLocaleString('ar-EG');
+ localStorage.setItem(KEY,JSON.stringify(cur));
+}).catch(()=>document.getElementById('up').textContent='تعذر تحميل البيانات');
+</script></body></html>
